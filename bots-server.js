@@ -112,6 +112,7 @@ module.exports = function setupBots(ctx) {
 
   // ---------- отправка сообщения от имени бота ----------
   async function say(bot, toUser, text, buttons) {
+    if (ctx.spamCheck && (await ctx.spamCheck(bot.username, toUser))) return null;
     text = str(text, 2000);
     if (!text) return;
     const createdAt = now();

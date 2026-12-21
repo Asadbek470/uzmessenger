@@ -562,6 +562,7 @@ async function initSchema() {
   await dbRun(`DELETE FROM post_likes`);
   await addColumn("users", "verified", "INTEGER NOT NULL DEFAULT 0");
   await addColumn("users", "level", "INTEGER NOT NULL DEFAULT 0");
+  await spam.init();
   await dbRun(`CREATE TABLE IF NOT EXISTS user_aliases (alias TEXT PRIMARY KEY, owner TEXT NOT NULL, createdAt INTEGER NOT NULL)`);
   await dbRun(`CREATE INDEX IF NOT EXISTS idx_aliases_owner ON user_aliases(owner)`);
   await dbRun(`CREATE TABLE IF NOT EXISTS alias_requests (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, alias TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', createdAt INTEGER NOT NULL, decidedAt INTEGER NOT NULL DEFAULT 0)`);
@@ -2701,6 +2702,8 @@ app.post("/api/posts/:id/repost", verifyAuth, rateLimit(20, 60 * 60 * 1000), asy
 app.post("/api/posts/:id/share", verifyAuth, rateLimit(30, 60 * 1000), async (req, res) => {
   const me = req.user.username;
   const to = resolveAlias(String(req.body.to || "").replace(/^@+/, "").toLowerCase());
+  const denied = await spam.check(req.user.username, to, "");
+  if (denied) return res.status(429).json({ ok: false, error: denied });
   if (!to) return res.status(400).json({ ok: false, error: "Не указан чат" });
   const post = await dbGet(`SELECT * FROM posts WHERE id=?`, [Number(req.params.id)]);
   if (!post) return res.status(404).json({ ok: false, error: "Пост не найден" });
@@ -2975,7 +2978,10 @@ async function isMember(groupId, username) {
 
 app.get("/api/groups", verifyAuth, async (req, res) => {
   const rows = await dbAll(
-    `SELECT g.*, gm.role AS myRole
+    `SELECT g.*, gm.role AS myRole,
+       (SELECT MAX(createdAt) FROM messages m WHERE m.chatType='group' AND m.receiver='group:'||g.id) AS lastAt,
+       (SELECT COUNT(*) FROM messages m WHERE m.chatType='group' AND m.receiver='group:'||g.id AND m.sender!=gm.username
+          AND NOT EXISTS (SELECT 1 FROM message_reads r WHERE r.messageId=m.id AND r.reader=gm.username)) AS unread
      FROM groups g JOIN group_members gm ON gm.groupId=g.id
      WHERE gm.username=?
      ORDER BY g.createdAt DESC`,
@@ -3324,6 +3330,8 @@ app.post("/api/groups/:id/members/:username/role", verifyAuth, async (req, res) 
 });
 
 // ---------------- CHATS (private list) ----------------
+const spam = require("./antispam")({ app, dbRun, dbGet, dbAll, verifyAuth, verifySuperAdmin, rateLimit });
+
 app.get("/api/chats", verifyAuth, async (req, res) => {
   const me = req.user.username;
 
@@ -3487,6 +3495,8 @@ app.post("/api/messages/:id/forward", verifyAuth, async (req, res) => {
   const id = Number(req.params.id);
   const me = req.user.username;
   const to = resolveAlias(String(req.body.to || "").replace(/^@+/, "").toLowerCase());
+  const denied = await spam.check(req.user.username, to, req.body.text || req.body.caption);
+  if (denied) return res.status(429).json({ ok: false, error: denied });
   if (!to) return res.status(400).json({ ok: false, error: "Не указан чат" });
 
   const row = await dbGet(`SELECT * FROM messages WHERE id=?`, [id]);
@@ -3656,6 +3666,8 @@ app.post("/api/upload", verifyAuth, singleUpload("file"), async (req, res) => {
   if (req.user.muted) return res.status(403).json({ ok: false, error: "Тебе временно запрещено отправлять сообщения" });
 
   const receiver = resolveAlias(String(req.body.receiver || "global").replace(/^@+/, "").toLowerCase());
+  const denied = await spam.check(req.user.username, receiver, req.body.text || req.body.caption);
+  if (denied) return res.status(429).json({ ok: false, error: denied });
   const chatType = resolveChatType(receiver);
   const text = String(req.body.text || "").trim().slice(0, 2000);
 
@@ -4255,6 +4267,8 @@ app.post("/api/gifts/send", verifyAuth, rateLimit(30, 60 * 1000), async (req, re
 
   if (!GIFT_EMOJIS.includes(emoji)) return res.status(400).json({ ok: false, error: "Недопустимый подарок" });
   if (recipient === req.user.username) return res.status(400).json({ ok: false, error: "Нельзя подарить самому себе" });
+  const denied = await spam.check(req.user.username, recipient, "");
+  if (denied) return res.status(429).json({ ok: false, error: denied });
 
   const target = await dbGet(`SELECT username, settings FROM users WHERE username=? AND banned=0`, [recipient]);
   if (!target) return res.status(404).json({ ok: false, error: "Пользователь не найден" });
@@ -4928,7 +4942,7 @@ const quickContact = require("./quick-contact-server")({
 // Конструктор чат-ботов внутри приложения (bots-server.js)
 const bots = require("./bots-server")({
   app, verifyAuth, rateLimit, dbGet, dbAll, dbRun, now,
-  broadcastMessage, wsSendToUser, isUsernameReserved,
+  broadcastMessage, wsSendToUser, isUsernameReserved, spamCheck: (from, to) => spam.check(from, to, "", 10),
   BOT_USERNAMES, RESERVED_USERNAMES, levelPerks, isNameTaken
 });
 
@@ -4957,6 +4971,12 @@ wss.on("connection", (ws, req) => {
         if (!data || !data.type) return;
 
         const from = ws.username;
+
+        if (data.receiver !== undefined && !String(data.type).startsWith("call")) {
+          const to = resolveAlias(String(data.receiver || "global").replace(/^@+/, "").toLowerCase());
+          const denied = await spam.check(from, to, data.text);
+          if (denied) return wsSend(ws, { type: "post-error", to, message: denied });
+        }
 
         if (data.type === "typing") {
           const to = resolveAlias(String(data.to || "").replace(/^@+/, "").toLowerCase());
