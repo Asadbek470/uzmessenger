@@ -2968,12 +2968,15 @@ async function refreshChats() {
       btn.dataset.chat = chatKey;
       btn.dataset.kind = g.isChannel ? "channel" : "group";
       btn.onclick = () => openChat(chatKey);
+      btn.dataset.unread = String(g.unread || 0);
+      btn.dataset.last = String(g.lastAt || 0);
       btn.innerHTML = `
         <div class="avatar circle group">${g.avatarUrl ? `<img src="${esc(g.avatarUrl)}" alt="">` : `<i class="fa-solid ${g.isChannel ? "fa-bullhorn" : "fa-users"}"></i>`}</div>
         <div class="meta">
           <div class="name">${esc(g.name)}</div>
           <div class="preview">${g.isChannel ? "канал" : "группа"}</div>
         </div>
+        ${g.unread > 0 ? `<span class="cbadge">${g.unread > 99 ? "99+" : g.unread}</span>` : ""}
       `;
       wrap.appendChild(btn);
     });
@@ -2987,6 +2990,7 @@ async function refreshChats() {
       btn.dataset.chat = c.username;
       btn.dataset.kind = c.isBot ? "bot" : "private";
       btn.dataset.unread = String(c.unread || 0);
+      btn.dataset.last = String(c.lastAt || 0);
       btn.onclick = () => openChat(c.username);
 
       const isOn = onlineSet.has(c.username);
@@ -3005,6 +3009,7 @@ async function refreshChats() {
   }
 
   document.querySelectorAll(".chatitem").forEach(b => b.classList.toggle("active", b.dataset.chat === currentChat));
+  if (window.sortChatList) sortChatList();
   renderOnlineDots();
   renderChatFolders();
   applyChatFolder();

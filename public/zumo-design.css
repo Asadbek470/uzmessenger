@@ -1,0 +1,16 @@
+/* Дизайн Zumo: тёмно-синий и светлый, компактно, без свечений */
+html[data-theme="dark"]{--z-accent:#1677ff;--z-accent-rgb:22,119,255;--z-accent-hi:#3b93ff;--z-ink:#0a111f;--z-surface:#0f1929;--z-raised:#19263b;--z-line:rgba(255,255,255,.07);--z-text:#fff;--z-muted:#8b96a9}
+html[data-theme="light"]{--z-accent:#1677ff;--z-accent-rgb:22,119,255;--z-ink:#fff;--z-surface:#fff;--z-raised:#f0f3f8;--z-line:rgba(10,20,40,.08);--z-text:#101828;--z-muted:#6b7485}
+#chatList .chatitem{min-height:62px;padding:7px 12px;gap:11px;border:0;border-bottom:1px solid var(--z-line);border-radius:0;box-shadow:none}
+#chatList .chatitem .avatar{width:46px;height:46px;flex:0 0 46px}
+#chatList .chatitem .name{font-size:15px;font-weight:600}
+#chatList .chatitem .preview{font-size:13px;color:var(--z-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbadge{min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:10px;font-size:11px;background:var(--z-accent);color:#fff;box-shadow:none}
+.folderchip{background:none;border:0;border-radius:0;box-shadow:none;transition:color .15s}
+.folderchip.active{color:var(--z-accent)}
+.bubble{border-radius:16px;box-shadow:none}
+.bubble .mtext{white-space:pre-wrap}
+.bottomnav{box-shadow:none;border-top:1px solid var(--z-line)}
+.bottomnav .navbtn.active{color:var(--z-accent)}
+.settingsblock{border-radius:14px;box-shadow:none;border:1px solid var(--z-line)}
+#spText{width:100%;min-height:64px;margin:8px 0;padding:8px;border-radius:10px;border:1px solid var(--z-line);background:var(--z-raised);color:var(--z-text)}

@@ -62,6 +62,7 @@
       <button class="admintab" data-tab="support" onclick="switchAdminTab('support')">Поддержка</button>
       <button class="admintab" data-tab="sessions" onclick="switchAdminTab('sessions')">Сессии</button>
       <button class="admintab" data-tab="deleted" onclick="switchAdminTab('deleted')">Удалённые</button>
+      <button class="admintab" data-tab="antispam" onclick="switchAdminTab('antispam')">Антиспам</button>
     </div>
 
     <!-- USERS TAB -->
@@ -169,6 +170,8 @@
     </div>
 
     <!-- REPORTS TAB: жалобы пользователей на истории, комментарии, посты и людей -->
+    <div id="tabAntispam" class="admintabpanel hidden"></div>
+
     <div id="tabReports" class="admintabpanel hidden">
       <div class="admin-tabs" style="margin-bottom:10px">
         <button class="admintab active" id="repOpenBtn" onclick="loadReports('open')">Новые</button>

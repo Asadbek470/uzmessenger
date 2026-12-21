@@ -254,7 +254,7 @@
     return dec.decode(plain);
   }
 
-  const FAIL_TEXT = "🔒 Зашифрованное сообщение";
+  const FAIL_TEXT = "🔒 Сообщение зашифровано и на этом устройстве не открывается. Введите пароль защиты переписки (🔑).\nXabar shifrlangan: bu qurilmada ochilmadi. Yozishmalarni himoyalash parolini kiriting.\nEncrypted message: enter your chat protection password to open it.";
 
   // Расшифровать текст сообщения «на месте». peer — второй участник личного чата.
   async function openOne(obj, peer, iAmSender) {

@@ -127,6 +127,8 @@ function switchAdminTab(tab) {
   document.getElementById("tabSupport").classList.toggle("hidden", tab !== "support");
   document.getElementById("tabSessions").classList.toggle("hidden", tab !== "sessions");
   document.getElementById("tabDeleted").classList.toggle("hidden", tab !== "deleted");
+  document.getElementById("tabAntispam").classList.toggle("hidden", tab !== "antispam");
+  if (tab === "antispam") loadAntispam();
   if (tab === "reports") loadReports("open");
   if (tab === "verification") loadVerificationRequests();
   if (tab === "support") loadSupportConversations();
@@ -728,4 +730,24 @@ async function decideAlias(id, action) {
   const data = await res.json();
   if (!data.ok) return alert(data.error || "Ошибка");
   loadAliasRequests();
+}
+
+// ---- антиспам ----
+async function loadAntispam() {
+  const d = await (await fetch("/api/admin/antispam", { headers: adminHeaders() })).json();
+  if (!d.ok) return;
+  const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const names = { enabled: "Защита от массовой рассылки", detect: "Автоматическое обнаружение", autoReport: "Автоматические обращения", restrict: "Временные ограничения", windowSec: "Окно, секунд", maxMessages: "Сообщений за окно", maxRecipients: "Получателей за окно", maxSameText: "Чатов с одинаковым текстом" };
+  const when = (t) => new Date(t).toLocaleString();
+  document.getElementById("tabAntispam").innerHTML = `<div class="settingsblock">${Object.entries(d.config).map(([k, v]) =>
+      `<label>${names[k]} <input data-k="${k}" ${k.startsWith("max") || k === "windowSec" ? `type="number" value="${v}"` : `type="checkbox" ${v ? "checked" : ""}`}></label><br>`).join("")}</div>
+    ${d.cases.map((c) => `<div class="settingsblock"><b>Подозрение на спам · @${e(c.username)}</b><div>${when(c.createdAt)} · ${e(c.status)}</div><div>${e(c.stats)}</div>${c.appeal ? `<div>Обжалование: ${e(c.appeal)}</div>` : ""}
+      ${c.status === "open" ? `<button class="btn" onclick="decideSpam(${c.id},'confirm')">Подтвердить (24 ч)</button> <button class="btn" onclick="decideSpam(${c.id},'reject')">Отклонить</button>` : ""}</div>`).join("")}
+    <div class="settingsblock"><b>История решений</b>${d.log.map((l) => `<div>${when(l.createdAt)} · ${e(l.admin)} · ${e(l.action)} · ${e(l.target)}</div>`).join("")}</div>`;
+  document.querySelectorAll("#tabAntispam [data-k]").forEach((i) => i.onchange = () =>
+    fetch("/api/admin/antispam/config", { method: "PUT", headers: { ...adminHeaders(), "Content-Type": "application/json" }, body: JSON.stringify({ [i.dataset.k]: i.type === "checkbox" ? +i.checked : +i.value }) }));
+}
+async function decideSpam(id, d) {
+  await fetch(`/api/admin/antispam/${id}/${d}`, { method: "POST", headers: adminHeaders() });
+  loadAntispam();
 }
