@@ -14,3 +14,56 @@ html[data-theme="light"]{--z-accent:#1677ff;--z-accent-rgb:22,119,255;--z-ink:#f
 .bottomnav .navbtn.active{color:var(--z-accent)}
 .settingsblock{border-radius:14px;box-shadow:none;border:1px solid var(--z-line)}
 #spText{width:100%;min-height:64px;margin:8px 0;padding:8px;border-radius:10px;border:1px solid var(--z-line);background:var(--z-raised);color:var(--z-text)}
+
+/* ===== Раскладка: нижняя панель в потоке колонки приложения =====
+   Раньше несколько слоёв CSS делали .bottomnav position:absolute, и панель
+   перекрывала низ каждого экрана (последние чаты, пункты настроек, профиль).
+   Теперь панель занимает своё место в колонке, а экран — остаток высоты.
+   Так прокрутка доходит до последнего элемента любого экрана. */
+html body .appshell{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+html body .appshell > .screen{flex:1 1 0;min-height:0;height:auto}
+html body .appshell > .bottomnav{
+  position:relative!important;flex:0 0 auto!important;
+  left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  width:auto;margin:0!important;border-radius:0!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;gap:0!important;
+  box-shadow:none!important;
+}
+
+/* ===== Единая система скруглений =====
+   --z-r-sm  кнопки, поля ввода, мелкие блоки
+   --z-r-md  карточки, блоки настроек, поиск и поле ввода сообщения
+   --z-r-lg  модальные окна и листы
+   Аватары и счётчики — круг (50%). Сообщения — свой радиус пузырей (16px). */
+html[data-theme]{--z-r-sm:10px;--z-r-md:14px;--z-r-lg:18px}
+html body .btn{border-radius:var(--z-r-sm)!important}
+html body .form input:not([type=checkbox]),
+html body .form textarea,
+html body .auth-card input:not([type=checkbox]),
+html body .zx-body input[type=text],
+html body .zx-body textarea{border-radius:var(--z-r-sm)!important}
+html body .search,
+html body .composer input,
+html body .composer textarea,
+html body #msgInput{border-radius:var(--z-r-md)!important}
+html body .card,
+html body .modal .card,
+html body .settingsblock{border-radius:var(--z-r-md)!important}
+html body .tgcard-modal,
+html body .zx-sheet{border-radius:var(--z-r-lg)!important}
+html body .tgcard-modal .tghead{border-radius:var(--z-r-lg) var(--z-r-lg) var(--z-r-md) var(--z-r-md)!important}
+html body .avatar,
+html body .avatar img,
+html body .chatava,
+html body .mava{border-radius:50%!important}
+
+/* ===== Изображения: сохраняем пропорции ===== */
+/* Фото в сообщениях: натуральное соотношение, без растягивания */
+html body .mimg{width:auto;height:auto;max-width:100%;max-height:420px;object-fit:contain;border-radius:var(--z-r-md)!important}
+/* Публикации (раньше правил не было: картинка шла в натуральном размере) */
+html body .post-img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--z-raised);border-radius:var(--z-r-md)}
+/* Превью фото перед публикацией */
+html body .postprev img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;border-radius:var(--z-r-sm)}
+/* Аватары всегда квадрат с кругом и обрезкой по центру, никогда не вытягиваются */
+html body .avatar{aspect-ratio:1/1;flex-shrink:0}
+html body .avatar img{width:100%;height:100%;object-fit:cover}

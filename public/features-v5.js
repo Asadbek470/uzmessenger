@@ -927,6 +927,8 @@
   }
 
   window.zxAction = function (id) {
+    // при блокировке ни одно действие создания не выполняется — ни кнопкой, ни программно
+    if (document.documentElement.classList.contains("zumo-locked")) return;
     const it = fabItems().find((x) => x.id === id);
     if (it) it.run();
   };
@@ -947,7 +949,8 @@
     if (!fab) return;
     const cs = document.getElementById("screenChats");
     const ch = document.getElementById("screenChat");
-    const show = !!cs && !cs.classList.contains("hidden") && (!ch || ch.classList.contains("hidden"))
+    const locked = document.documentElement.classList.contains("zumo-locked");
+    const show = !locked && !!cs && !cs.classList.contains("hidden") && (!ch || ch.classList.contains("hidden"))
       && !document.querySelector(".zx-overlay");
     fab.classList.toggle("hidden", !show);
     if (!show) fab.classList.remove("open");
@@ -960,6 +963,7 @@
     document.body.appendChild(fab);
     fab.querySelector("#zxFab").onclick = (e) => {
       e.stopPropagation();
+      if (document.documentElement.classList.contains("zumo-locked")) { fab.classList.remove("open"); return; }
       if (!fab.classList.contains("open")) renderFabMenu();
       fab.classList.toggle("open");
     };
@@ -967,6 +971,8 @@
 
     const obs = new MutationObserver(syncFab);
     obs.observe(document.body, { childList: true });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("zumo:lock", syncFab);
     ["screenChats", "screenChat"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el, { attributes: true, attributeFilter: ["class"] });

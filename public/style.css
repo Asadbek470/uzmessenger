@@ -700,10 +700,17 @@ body[data-wallpaper="forest"] .messages{ background: linear-gradient(160deg, rgb
 
 /* passcode overlay */
 .passcode-overlay{
-  position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;
+  position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483600;
   background:var(--bg);
   display:grid;place-items:center;
   padding:16px;
+}
+/* Пока приложение заблокировано: весь интерфейс (включая плавающие кнопки
+   и модальные окна, которые живут прямо в body) скрыт и не принимает ввод,
+   не виден для Tab-навигации и не может получить клик. Оверлей PIN — исключение. */
+html.zumo-locked body > :not(#passcodeOverlay){
+  visibility:hidden!important;
+  pointer-events:none!important;
 }
 .passcode-box{
   width:min(360px, 90vw);

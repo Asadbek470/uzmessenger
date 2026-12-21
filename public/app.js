@@ -492,12 +492,24 @@ function passcodeEnabled() {
   return !!localStorage.getItem("passcodeHash");
 }
 
+// Единая точка управления блокировкой. Класс на <html> скрывает и отключает
+// весь интерфейс (см. style.css), а FAB и меню создания дополнительно
+// проверяют его же в JS — не полагаемся только на CSS.
+function setZumoLocked(locked) {
+  document.documentElement.classList.toggle("zumo-locked", !!locked);
+  document.dispatchEvent(new CustomEvent("zumo:lock", { detail: { locked: !!locked } }));
+}
+function isZumoLocked() {
+  return document.documentElement.classList.contains("zumo-locked");
+}
+
 async function unlockAttempt() {
   const input = document.getElementById("passcodeInput");
   const err = document.getElementById("passcodeError");
   const hash = await sha256Hex(input.value.trim());
   if (hash === localStorage.getItem("passcodeHash")) {
     document.getElementById("passcodeOverlay").classList.add("hidden");
+    setZumoLocked(false);
     input.value = "";
     err.textContent = "";
     boot();
@@ -531,7 +543,10 @@ function removePasscodeFromSettings() {
 
 function lockNow() {
   if (!passcodeEnabled()) return alert(t("passcode.setFirst"));
+  setZumoLocked(true);
   document.getElementById("passcodeOverlay").classList.remove("hidden");
+  const inp = document.getElementById("passcodeInput");
+  if (inp) inp.focus();
 }
 
 function renderPasscodeSection() {
@@ -561,6 +576,7 @@ window.addEventListener("DOMContentLoaded", () => {
   setupStoryGestures();
   setupVoiceButton();
   if (passcodeEnabled()) {
+    setZumoLocked(true);
     document.getElementById("passcodeOverlay").classList.remove("hidden");
     document.getElementById("passcodeInput").focus();
   } else {
