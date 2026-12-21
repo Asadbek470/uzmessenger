@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <script src="splash.js?v=3"></script>
+  <script>try{var _d=document.documentElement,_t=localStorage.getItem("zumoTheme")||"dark";if(["auto","dark","amoled","light","ocean","dusk"].indexOf(_t)<0)_t="dark";if(_t==="auto")_t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";_d.setAttribute("data-theme",_t);_d.setAttribute("data-bubble",localStorage.getItem("zumoBubble")||"round");_d.setAttribute("data-fontsize",localStorage.getItem("zumoFont")||"m");if(localStorage.getItem("zumoAnim")==="off")_d.className+=" no-anim"}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Zumo — мессенджер</title>
   <meta name="robots" content="noindex" />
@@ -11,11 +11,8 @@
   <link rel="icon" href="/icon-192.png?v=5" />
   <link rel="apple-touch-icon" href="/icon-192.png?v=5" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" content="#0b132b" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" />
+  <meta name="theme-color" content="#17212b" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all'" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -43,6 +40,12 @@
   </style>
   <link rel="stylesheet" href="telegram-ui.css?v=1" />
   <link rel="stylesheet" href="pro-theme.css?v=1" />
+  <link rel="stylesheet" href="tg-clone.css?v=1" />
+  <link rel="stylesheet" href="themes.css?v=1" />
+  <link rel="stylesheet" href="welcome.css?v=1" />
+  <link rel="stylesheet" href="tg-final.css?v=1" />
+<style>.pinned-chat .name::before{content:"📌 ";font-size:11px}</style>
+<link rel="stylesheet" href="zumo-design.css?v=3" />
 </head>
 <body>
   <!-- DEVICE PASSCODE LOCK -->
@@ -75,6 +78,7 @@
 
       </div>
 
+      <div id="chatFolders" class="chatfolders hidden"></div>
       <div id="contactInbox" class="contactinbox hidden"></div>
       <div id="birthdayBanner" class="banner bdaybanner hidden"></div>
 
@@ -448,6 +452,7 @@
     <nav id="bottomNav" class="bottomnav">
       <button class="navbtn active" data-tab="chats" onclick="switchTab('chats')">
         <i class="fa-solid fa-comments"></i><span data-i18n="nav.chats">Чаты</span>
+        <b id="navChatsBadge" class="navbadge hidden"></b>
       </button>
       <button class="navbtn" data-tab="stories" onclick="switchTab('stories')">
         <i class="fa-solid fa-clapperboard"></i><span data-i18n="nav.stories">Сторис</span>
@@ -780,9 +785,9 @@
         <button class="iconbtn" onclick="closeContactRequest()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="formgrid">
-        <div class="hint" data-i18n="contactReq.hint">Этот аккаунт официально подтверждён. Напиши сообщение — администрация проверит его и передаст. Ответ придёт в чат «Поддержка».</div>
+        <div class="hint" data-i18n="contactReq.hint">Этот аккаунт официально подтверждён. Напиши сообщение — человеку сразу придёт уведомление, что ты хочешь с ним пообщаться. Ответ придёт в чат «Поддержка».</div>
         <textarea id="contactRequestText" class="requestarea" maxlength="1000" rows="5" data-i18n-placeholder="contactReq.placeholder" placeholder="Здравствуйте! Пишу по вопросу..."></textarea>
-        <button class="btn primary full" onclick="submitContactRequest()"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="contactReq.send">Отправить через администрацию</span></button>
+        <button class="btn primary full" onclick="submitContactRequest()"><i class="fa-solid fa-paper-plane"></i> <span data-i18n="contactReq.send">Отправить заявку</span></button>
       </div>
     </div>
   </div>
@@ -839,10 +844,14 @@
     </div>
   </div>
 
-  <script src="app.js?v=22"></script>
-  <script src="e2e.js?v=4"></script>
+  <script src="app.js?v=23"></script>
+  <script src="e2e.js?v=5"></script>
   <script src="calls-client.js?v=4"></script>
   <script src="features-v5.js?v=4"></script>
-  <script src="pro-ui.js?v=1"></script>
+  <script src="pro-ui.js?v=2"></script>
+  <script src="themes.js?v=1"></script>
+  <script src="welcome.js?v=1"></script>
+  <script src="antispam.js?v=1"></script>
+  <script src="zumo-ui.js?v=1"></script>
 </body>
 </html>

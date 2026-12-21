@@ -1,0 +1,54 @@
+/* Дизайн Zumo: тёмно-синий и светлый, компактно, без свечений */
+html[data-theme="dark"]{--z-accent:#1677ff;--z-accent-rgb:22,119,255;--z-accent-hi:#3b93ff;--z-ink:#0a111f;--z-surface:#0f1929;--z-raised:#19263b;--z-line:rgba(255,255,255,.07);--z-text:#fff;--z-muted:#8b96a9}
+html[data-theme="light"]{--z-accent:#1677ff;--z-accent-rgb:22,119,255;--z-ink:#fff;--z-surface:#fff;--z-raised:#f0f3f8;--z-line:rgba(10,20,40,.08);--z-text:#101828;--z-muted:#6b7485}
+#chatList .chatitem{min-height:62px;padding:7px 12px;gap:11px;border:0;border-bottom:1px solid var(--z-line);border-radius:0;box-shadow:none}
+#chatList .chatitem .avatar{width:46px;height:46px;flex:0 0 46px}
+#chatList .chatitem .name{font-size:15px;font-weight:600}
+#chatList .chatitem .preview{font-size:13px;color:var(--z-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbadge{min-width:20px;height:20px;line-height:20px;padding:0 6px;border-radius:10px;font-size:11px;background:var(--z-accent);color:#fff;box-shadow:none}
+.folderchip{background:none;border:0;border-radius:0;box-shadow:none;transition:color .15s}
+.folderchip.active{color:var(--z-accent)}
+.bubble{border-radius:16px;box-shadow:none}
+.bubble .mtext{white-space:pre-wrap}
+.bottomnav{box-shadow:none;border-top:1px solid var(--z-line)}
+.bottomnav .navbtn.active{color:var(--z-accent)}
+.settingsblock{border-radius:14px;box-shadow:none;border:1px solid var(--z-line)}
+#spText{width:100%;min-height:64px;margin:8px 0;padding:8px;border-radius:10px;border:1px solid var(--z-line);background:var(--z-raised);color:var(--z-text)}
+
+/* ---- структура ---- */
+.zbar{display:flex;align-items:center;gap:4px;height:48px}
+.zbar b{flex:1;text-align:center;font-size:18px}
+.zbar button{width:40px;height:40px;border:0;background:none;color:var(--z-text);font-size:19px;cursor:pointer}
+#screenChats .screen-header .search{display:none}
+#screenChats .screen-header.searching .search{display:flex}
+.zmenu{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5)}
+.zmenu.hidden{display:none}
+.zmenu>div{width:min(280px,80vw);height:100%;background:var(--z-surface);padding:calc(env(safe-area-inset-top,0px) + 20px) 10px}
+.zmenu button{display:flex;align-items:center;gap:14px;width:100%;padding:11px;border:0;background:none;color:var(--z-text);font-size:15px;border-radius:12px;cursor:pointer}
+.zmenu i,.cathead-icon{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid!important;place-items:center;color:#fff;font-size:15px}
+#chatList{min-height:0;overflow-y:auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.zsection{padding:8px 14px 4px;font-size:12px;color:var(--z-muted)}
+#chatList .chatitem{margin:0;width:100%;background:transparent}
+#chatList .chatitem.active{background:var(--z-raised)}
+#chatList .chatitem .avatar{border-radius:50%}
+.pinned-chat .name::before{content:""!important}
+/* настройки */
+.settingsscroll{padding:8px 12px calc(96px + env(safe-area-inset-bottom,0px))!important}
+.settingscategory{margin:0 0 8px!important;background:var(--z-surface);border:1px solid var(--z-line);border-radius:14px;overflow:hidden}
+.settingscategory>button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px!important;background:none!important;border:0!important;margin:0!important}
+.cathead-label{flex:1;text-align:left;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--z-text)}
+/* чат */
+#screenChat .topbar{background:var(--z-surface);border-bottom:1px solid var(--z-line);box-shadow:none}
+#screenChat .bubble{max-width:80%;padding:8px 12px;border:0;background:var(--z-raised);color:var(--z-text);border-radius:18px 18px 18px 5px}
+#screenChat .me .bubble,#screenChat .mine .bubble,#screenChat .bubble.me,#screenChat .bubble.mine{background:var(--z-accent);color:#fff;border-radius:18px 18px 5px 18px}
+.composer{background:var(--z-surface);border-top:1px solid var(--z-line);gap:6px}
+.composer .text{border-radius:22px;background:var(--z-raised);border:0;min-height:42px}
+.composer .iconbtn{border:0;background:none;box-shadow:none}
+.composer .iconbtn.send{background:var(--z-accent);color:#fff;border-radius:50%}
+.zme{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;margin-bottom:12px;background:var(--z-surface);border:1px solid var(--z-line);border-radius:14px;color:var(--z-text);text-align:left}
+.zme .avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;overflow:hidden}
+.zme div+div{flex:1}.zme b,.zme span{display:block}.zme span{color:var(--z-muted);font-size:13px}
+.story-add{position:relative;margin-bottom:16px;overflow:visible!important}
+.story-add small{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--z-muted)}
+#messages .mrow.mine .bubble{background:var(--z-accent)!important;color:#fff!important}
+#messages .mrow.mine .bubble .mtime,#messages .mrow.mine .bubble i{color:rgba(255,255,255,.8)!important}
