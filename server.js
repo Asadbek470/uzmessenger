@@ -107,6 +107,8 @@ function timingSafeStrEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+// сжатие ответов: приложение загружается в разы быстрее
+app.use(require("compression")());
 app.use(express.json({ limit: "2mb" }));
 
 // ================================================================
