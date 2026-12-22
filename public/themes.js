@@ -134,7 +134,7 @@
       seg("font", [["s", "A−"], ["m", "A"], ["l", "A+"], ["xl", "A++"]], getFont()) +
       '<div class="thm-row"><span>' + T("anim") + '</span><button type="button" class="thm-switch' + (getAnim() ? " on" : "") + '" data-switch="anim" aria-label="' + T("anim") + '"></button></div>' +
       '<div class="hint">' + T("local") + "</div>" +
-      '<button type="button" class="thm-btn" data-replay="1">✨ ' + T("replay") + "</button>" +
+      '<button type="button" class="thm-btn" data-replay="1"><i class="fa-solid fa-play"></i> ' + T("replay") + "</button>" +
       "</div>";
   }
 

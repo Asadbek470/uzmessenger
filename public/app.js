@@ -301,7 +301,7 @@ const token = localStorage.getItem("token");
 if (!token) location.href = "index.html";
 
 let me = null;
-let currentChat = "global"; // 'global' | 'support' | username | 'group:<id>' | me.username (Избранное)
+let currentChat = "support"; // 'global' | 'support' | username | 'group:<id>' | me.username (Избранное)
 let currentGroupMeta = null;
 let ws = null;
 
@@ -2219,7 +2219,7 @@ function openForwardPicker(id) {
       return { chat: c, label };
     });
 
-  const chats = [{ chat: "global", label: t("chats.globalChat") }, { chat: "self", label: "⭐ " + t("forward.self") }].concat(extra);
+  const chats = [{ chat: "self", label: "⭐ " + t("forward.self") }].concat(extra);
 
   box.innerHTML = chats.map(c => `
     <button class="btn ghost full" style="text-align:left;margin-bottom:6px" onclick="doForward('${esc(c.chat)}')">${esc(c.label)}</button>
@@ -3492,7 +3492,7 @@ async function removeGroupMember(groupId, username, isSelf = false) {
   if (isSelf) {
     closeGroupInfo();
     await refreshChats();
-    openChat("global");
+    backToChats();
     if (d.deleted) toast("Ты был(а) единственным участником — группа удалена");
   } else {
     openGroupInfo();
@@ -3534,7 +3534,6 @@ async function runSearch(val) {
   // свои чаты, которых нет среди пользователей: общий чат, поддержка, избранное
   const ql = q.toLowerCase();
   const fixed = [
-    { chat: "global", name: "Общий чат", sub: "общение со всеми", icon: "fa-earth-americas" },
     { chat: "support", name: "Поддержка", sub: "Zumo Support", icon: "fa-headset" },
     { chat: me.username, name: "Избранное", sub: "сохранённые сообщения", icon: "fa-bookmark" }
   ].filter(f => f.name.toLowerCase().includes(ql));
@@ -6008,7 +6007,7 @@ function openPostShare(id) {
       const nm = btn && btn.querySelector(".name");
       return { chat: c, label: (nm && nm.textContent.trim()) || (c.startsWith("group:") ? c : "@" + c) };
     });
-  const chats = [{ chat: "global", label: t("chats.globalChat") }, { chat: me.username, label: "⭐ Избранное" }].concat(extra);
+  const chats = [{ chat: me.username, label: "⭐ Избранное" }].concat(extra);
   zModal("postShareModal", `
     <div class="zmodal-title">Отправить пост<button class="zmodal-x" onclick="closeZModal('postShareModal')"><i class="fa-solid fa-xmark"></i></button></div>
     <div class="zhint">Выбери чат — пост придёт туда сообщением.</div>

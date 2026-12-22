@@ -48,7 +48,7 @@
   <link rel="stylesheet" href="tg-final.css?v=1" />
 <style>.pinned-chat .name::before{content:"📌 ";font-size:11px}</style>
 <link rel="stylesheet" href="zumo-design.css?v=1" />
-  <link rel="stylesheet" href="zumo-next.css?v=1" />
+  <link rel="stylesheet" href="zumo-next.css?v=7" />
 </head>
 <body>
   <!-- DEVICE PASSCODE LOCK -->
@@ -66,6 +66,11 @@
 
     <!-- ================= TAB: CHATS ================= -->
     <section id="screenChats" class="screen">
+      <div class="tgbar">
+        <button class="tgbar-btn" onclick="switchTab('settings')" aria-label="Меню"><i class="fa-solid fa-bars"></i></button>
+        <div class="tgbar-title">Zumo</div>
+        <button class="tgbar-btn" onclick="document.getElementById('searchInput').focus()" aria-label="Поиск"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
       <div class="screen-header">
         <div class="search">
           <i class="fa-solid fa-magnifying-glass"></i>
@@ -86,15 +91,6 @@
       <div id="birthdayBanner" class="banner bdaybanner hidden"></div>
 
       <div class="chatlist" id="chatList">
-        <button class="chatitem active" data-chat="global" onclick="openChat('global')">
-          <div class="avatar circle"><i class="fa-solid fa-earth-americas"></i></div>
-          <div class="meta">
-            <div class="name" data-i18n="chats.globalChat">Общий чат</div>
-            <div class="preview" data-i18n="chats.globalChatSub">общение со всеми</div>
-          </div>
-          <span class="dot online" title="Онлайн"></span>
-        </button>
-
         <button class="chatitem" data-chat="support" onclick="openChat('support')">
           <div class="avatar circle"><img src="/icon-192.png?v=5" alt="Zumo" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%"></div>
           <div class="meta">
@@ -154,7 +150,7 @@
         <!-- ===== КАТЕГОРИЯ: Функционал (те же 4 действия, что у круглой кнопки) ===== -->
         <div class="settingscategory" data-cat="features">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">🧩</span>
+            <span class="cathead-icon"><i class="fa-solid fa-puzzle-piece"></i></span>
             <span class="cathead-label" data-i18n="settings.catFeatures">Функционал</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -171,7 +167,7 @@
         <!-- ===== КАТЕГОРИЯ: Профиль ===== -->
         <div class="settingscategory open" data-cat="profile">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">👤</span>
+            <span class="cathead-icon"><i class="fa-solid fa-user"></i></span>
             <span class="cathead-label" data-i18n="settings.catProfile">Профиль</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -213,7 +209,7 @@
         <!-- ===== КАТЕГОРИЯ: Контакты ===== -->
         <div class="settingscategory" data-cat="contacts">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">📇</span>
+            <span class="cathead-icon"><i class="fa-solid fa-address-book"></i></span>
             <span class="cathead-label" data-i18n="settings.catContacts">Контакты</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -228,7 +224,7 @@
         <!-- ===== КАТЕГОРИЯ: Оформление ===== -->
         <div class="settingscategory" data-cat="appearance">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">🎨</span>
+            <span class="cathead-icon"><i class="fa-solid fa-palette"></i></span>
             <span class="cathead-label" data-i18n="settings.catAppearance">Оформление</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -258,7 +254,7 @@
         <!-- ===== КАТЕГОРИЯ: Конфиденциальность ===== -->
         <div class="settingscategory" data-cat="privacy">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">🔒</span>
+            <span class="cathead-icon"><i class="fa-solid fa-lock"></i></span>
             <span class="cathead-label" data-i18n="settings.catPrivacy">Конфиденциальность</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -283,7 +279,7 @@
         <!-- ===== КАТЕГОРИЯ: Безопасность ===== -->
         <div class="settingscategory" data-cat="security">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">🛡️</span>
+            <span class="cathead-icon"><i class="fa-solid fa-shield-halved"></i></span>
             <span class="cathead-label" data-i18n="settings.catSecurity">Безопасность</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -318,7 +314,7 @@
         <!-- ===== КАТЕГОРИЯ: Аккаунт ===== -->
         <div class="settingscategory" data-cat="account">
           <button type="button" class="categoryhead" onclick="toggleSettingsCategory(this)">
-            <span class="cathead-icon">⚙️</span>
+            <span class="cathead-icon"><i class="fa-solid fa-gear"></i></span>
             <span class="cathead-label" data-i18n="settings.catAccount">Аккаунт</span>
             <i class="fa-solid fa-chevron-down cathead-chevron"></i>
           </button>
@@ -847,12 +843,12 @@
     </div>
   </div>
 
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=25"></script>
   <script src="e2e.js?v=5"></script>
   <script src="calls-client.js?v=4"></script>
-  <script src="features-v5.js?v=5"></script>
+  <script src="features-v5.js?v=6"></script>
   <script src="pro-ui.js?v=2"></script>
-  <script src="themes.js?v=1"></script>
+  <script src="themes.js?v=2"></script>
   <script src="welcome.js?v=1"></script>
   <script src="antispam.js?v=1"></script>
 </body>

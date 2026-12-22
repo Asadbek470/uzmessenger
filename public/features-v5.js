@@ -290,26 +290,26 @@
   const F = (title, kws, intro, questions, done) => ({ title, type: "form", match: "contains", keywords: kws, reply: intro, buttons: [], questions, done });
 
   const BOT_TEMPLATES = {
-    blank: { icon: "✨", label: "Пустой бот", hint: "Начну с нуля", welcome: { text: "Здравствуйте, {name}! 👋 Чем могу помочь?", buttons: [] }, rules: [] },
-    shop: { icon: "🛍", label: "Магазин", hint: "Каталог, цены, доставка, заказ", welcome: { text: "Здравствуйте, {name}! 👋 Добро пожаловать в «{bot}». Выберите, что вас интересует:", buttons: ["Каталог", "Цены", "Доставка", "Заказать"] }, rules: [
+    blank: { icon: '<i class="fa-solid fa-wand-magic-sparkles"></i>', label: "Пустой бот", hint: "Начну с нуля", welcome: { text: "Здравствуйте, {name}! 👋 Чем могу помочь?", buttons: [] }, rules: [] },
+    shop: { icon: '<i class="fa-solid fa-bag-shopping"></i>', label: "Магазин", hint: "Каталог, цены, доставка, заказ", welcome: { text: "Здравствуйте, {name}! 👋 Добро пожаловать в «{bot}». Выберите, что вас интересует:", buttons: ["Каталог", "Цены", "Доставка", "Заказать"] }, rules: [
       R("Каталог", ["каталог", "ассортимент", "товар"], "Наш каталог: …\nНапишите, что вас интересует, и мы подскажем.", ["Цены", "Заказать"]),
       R("Цены", ["цен", "прайс", "сколько стоит", "стоимость"], "Цены: …", ["Заказать"]),
       R("Доставка", ["доставк", "курьер", "привез"], "Доставляем по городу за 1–2 дня. Стоимость: …"),
       F("Заказ", ["заказать", "заказ", "купить"], "Отлично, оформим заказ!", ["Как вас зовут?", "Ваш номер телефона?", "Что хотите заказать?", "Адрес доставки?"], "Спасибо, {name}! Мы скоро свяжемся с вами.")
     ] },
-    cafe: { icon: "☕️", label: "Кафе", hint: "Меню, часы, адрес, бронь", welcome: { text: "Здравствуйте, {name}! ☕️ Это «{bot}». Чем можем помочь?", buttons: ["Меню", "Часы работы", "Адрес", "Забронировать"] }, rules: [
+    cafe: { icon: '<i class="fa-solid fa-mug-hot"></i>', label: "Кафе", hint: "Меню, часы, адрес, бронь", welcome: { text: "Здравствуйте, {name}! ☕️ Это «{bot}». Чем можем помочь?", buttons: ["Меню", "Часы работы", "Адрес", "Забронировать"] }, rules: [
       R("Меню", ["меню", "блюд", "что есть"], "Наше меню: …"),
       R("Часы работы", ["часы", "график", "работаете", "время"], "Мы работаем ежедневно с 9:00 до 22:00."),
       R("Адрес", ["адрес", "где вы", "как добраться", "локация"], "Мы находимся по адресу: …"),
       F("Бронь", ["забронировать", "бронь", "столик"], "Забронируем столик!", ["Как вас зовут?", "На какое время?", "Сколько человек?", "Номер телефона?"], "Готово, {name}! Мы подтвердим бронь по телефону.")
     ] },
-    service: { icon: "💼", label: "Услуги и запись", hint: "Услуги, цены, запись", welcome: { text: "Здравствуйте, {name}! 👋 Я помогу записаться и узнать об услугах.", buttons: ["Услуги", "Цены", "Записаться", "Контакты"] }, rules: [
+    service: { icon: '<i class="fa-solid fa-briefcase"></i>', label: "Услуги и запись", hint: "Услуги, цены, запись", welcome: { text: "Здравствуйте, {name}! 👋 Я помогу записаться и узнать об услугах.", buttons: ["Услуги", "Цены", "Записаться", "Контакты"] }, rules: [
       R("Услуги", ["услуг", "что делаете", "чем занимаетесь"], "Мы предлагаем: …"),
       R("Цены", ["цен", "прайс", "сколько стоит", "стоимость"], "Стоимость услуг: …", ["Записаться"]),
       F("Запись", ["записаться", "запись", "записать"], "С радостью запишем вас!", ["Как вас зовут?", "Какая услуга нужна?", "Удобные дата и время?", "Номер телефона?"], "Спасибо, {name}! Подтвердим запись в ближайшее время."),
       R("Контакты", ["контакт", "телефон", "связаться"], "Телефон: …\nАдрес: …")
     ] },
-    support: { icon: "🛟", label: "Поддержка", hint: "Частые вопросы и обращение", welcome: { text: "Здравствуйте, {name}! 🛟 Это поддержка «{bot}». Выберите тему или опишите проблему.", buttons: ["Частые вопросы", "Связаться с оператором"] }, rules: [
+    support: { icon: '<i class="fa-solid fa-life-ring"></i>', label: "Поддержка", hint: "Частые вопросы и обращение", welcome: { text: "Здравствуйте, {name}! 🛟 Это поддержка «{bot}». Выберите тему или опишите проблему.", buttons: ["Частые вопросы", "Связаться с оператором"] }, rules: [
       R("Частые вопросы", ["вопрос", "помощь", "как"], "Ответы на частые вопросы:\n1) …\n2) …"),
       F("Оператор", ["оператор", "связаться", "проблем"], "Передам ваше обращение оператору.", ["Как вас зовут?", "Опишите проблему", "Как с вами связаться?"], "Спасибо, {name}! Оператор ответит в ближайшее время.")
     ] }
@@ -375,13 +375,13 @@
         <div class="zx-meta">
           <div class="zx-name">${E(b.name)} <span class="botbadge">БОТ</span></div>
           <div class="zx-sub">@${E(b.username)}</div>
-          <div class="zx-sub">${b.enabled ? "🟢 работает" : "⚪️ выключен"} · людей: ${b.people} · сообщений: ${b.messages}</div>
+          <div class="zx-sub">${b.enabled ? '<i class="fa-solid fa-circle-check"></i> работает' : '<i class="fa-solid fa-circle-pause"></i> выключен'} · людей: ${b.people} · сообщений: ${b.messages}</div>
         </div>
         <i class="fa-solid fa-chevron-right zx-chev"></i>
       </div>`).join("");
     bbShell("Мои боты",
       `<div class="zx-intro">
-         <div class="zx-intro-ico">🤖</div>
+         <div class="zx-intro-ico"><i class="fa-solid fa-robot"></i></div>
          <div><b>Свой бот без программирования</b><br>Он сам отвечает людям, принимает заявки и присылает их тебе в чат.</div>
        </div>
        ${rows ? `<div class="zx-section">Твои боты · ${r.bots.length}/${r.limit}</div><div class="zx-list">${rows}</div>` : `<div class="zx-empty"><div class="zx-empty-ico">🤖</div><div class="zx-empty-title">Пока нет ботов</div><div class="zx-empty-text">Выбери готовый шаблон — магазин, кафе, запись или поддержку — и настрой за пару минут.</div></div>`}`,
@@ -496,7 +496,7 @@
           <textarea data-r="questions" maxlength="1600" placeholder="Как вас зовут?&#10;Ваш телефон?">${E(r.questions.join("\n"))}</textarea>
           <label>Сообщение в конце</label>
           <input type="text" data-r="done" maxlength="500" value="${E(r.done)}" placeholder="Спасибо, {name}! Мы скоро свяжемся.">
-          <div class="zx-hint">📩 Ответы человека бот пришлёт тебе в личный чат.</div>
+          <div class="zx-hint"><i class="fa-solid fa-envelope"></i> Ответы человека бот пришлёт тебе в личный чат.</div>
         ` : `
           <label>Кнопки под ответом</label>
           ${chipsField(`r:${i}.buttons`, r.buttons, "Заказать, Адрес")}
@@ -533,7 +533,7 @@
       <button class="btn ghost zx-btn-danger zx-wide" id="zxDelBot"><i class="fa-solid fa-trash"></i> Удалить бота</button>`;
 
     if (bb.tab === "menu") return `
-      <div class="zx-section">👋 Приветствие</div>
+      <div class="zx-section"><i class="fa-solid fa-hand"></i> Приветствие</div>
       <div class="zx-fields">
         <div class="zx-hint">Бот пишет это, когда человек открыл чат или нажал «Запустить». Можно использовать {name}, {bot}.</div>
         <textarea data-w="text" maxlength="1000">${E(ed.welcome.text)}</textarea>
@@ -541,7 +541,7 @@
         ${chipsField("w.buttons", ed.welcome.buttons, "Цены, Адрес, Заказать")}
         <div class="zx-hint">Нажатие на кнопку — как будто человек написал этот текст, и сработает нужный сценарий.</div>
       </div>
-      <div class="zx-section">🤷 Если бот не понял</div>
+      <div class="zx-section"><i class="fa-solid fa-circle-question"></i> Если бот не понял</div>
       <div class="zx-fields">
         <textarea data-f="text" maxlength="1000">${E(ed.fallback.text)}</textarea>
         <label>Кнопки (пусто — покажет кнопки меню)</label>
@@ -553,8 +553,8 @@
       <div class="zx-tpls">
         <button class="zx-pill" data-addrule="reply"><i class="fa-solid fa-plus"></i> Ответ</button>
         <button class="zx-pill" data-addrule="form"><i class="fa-solid fa-plus"></i> Анкета</button>
-        <button class="zx-pill" data-addrule="hours">🕒 Часы работы</button>
-        <button class="zx-pill" data-addrule="addr">📍 Адрес</button>
+        <button class="zx-pill" data-addrule="hours"><i class="fa-solid fa-clock"></i> Часы работы</button>
+        <button class="zx-pill" data-addrule="addr"><i class="fa-solid fa-location-dot"></i> Адрес</button>
       </div>
       <div id="zxRules">${ed.rules.length ? ed.rules.map((r, i) => ruleHtml(r, i, ed.rules.length)).join("") : `<div class="zx-empty"><div class="zx-empty-ico">⚙️</div><div class="zx-empty-title">Сценариев пока нет</div><div class="zx-empty-text">Добавь первый — например, ответ про цены или анкету для заявок.</div></div>`}</div>`;
 
